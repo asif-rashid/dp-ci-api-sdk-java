@@ -147,7 +147,7 @@ The map and the API references answer different questions, and the map is genera
 
 | Use | For |
 | --- | --- |
-| **[`sdk-map.md`](sdk-map.md) + [`map/operations/`](map/operations/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **194 operations**), its exact signature and request builder, the error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
+| **[`sdk-map.md`](sdk-map.md) + [`map/operations/`](map/operations/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **189 operations**), its exact signature and request builder, the error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
 | **[`api-reference.md`](api-reference.md)** and **[`async-api-reference.md`](async-api-reference.md)** | Usage guidance for a single operation once you know which one you want — a code sample for each form, a link to its request class, and its response and error types. |
 
 ---

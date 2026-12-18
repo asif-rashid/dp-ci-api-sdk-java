@@ -21,7 +21,6 @@ class EmissionProjection private constructor(value: String, private val knownVal
     enum class Known {
         DETAIL,
         CIPHER_EMISSION_SUMMARY,
-        CIPHER_EMISSION_SUMMARY2,
         _UNKNOWN,
     }
 
@@ -44,14 +43,8 @@ class EmissionProjection private constructor(value: String, private val knownVal
         val CIPHER_EMISSION_SUMMARY: EmissionProjection =
             EmissionProjection("cipher-emission-summary", Known.CIPHER_EMISSION_SUMMARY)
 
-        @JvmField
-        val CIPHER_EMISSION_SUMMARY2: EmissionProjection =
-            EmissionProjection("CIPHER_EMISSION_SUMMARY", Known.CIPHER_EMISSION_SUMMARY2)
-
         private val KNOWN: Map<String, EmissionProjection> =
-            listOf(DETAIL, CIPHER_EMISSION_SUMMARY, CIPHER_EMISSION_SUMMARY2).associateByTo(
-                LinkedHashMap()
-            ) { constant ->
+            listOf(DETAIL, CIPHER_EMISSION_SUMMARY).associateByTo(LinkedHashMap()) { constant ->
                 constant.value
             }
 

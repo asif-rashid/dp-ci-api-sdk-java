@@ -93,11 +93,11 @@ try {
 }
 ```
 
-Of **194 operations**, **194 are Case A (typed)** and **0 are Case B (raw)**.
+Of **189 operations**, **189 are Case A (typed)** and **0 are Case B (raw)**.
 
 ---
 
-## Operations — by group (37 groups, 194 operations)
+## Operations — by group (36 groups, 189 operations)
 
 Each links to a sub-page with one block per operation: its HTTP verb and route, the Java signature, the request's builder setters, the `…AsResult` twin, and the error type with its typed accessors and the statuses each maps to — plus its server when the SDK declares several, and its credential when it needs one. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a request, response, or error payload to its source is a lookup, never a search. `RawError` and `ApiResult` are excluded there (their members and paths are above); an operation with no table names nothing but primitives.
 
@@ -153,7 +153,6 @@ Each links to a sub-page with one block per operation: its HTTP verb and route, 
 | `client.hazardSkinSensitization()` | 4 | [map/operations/HazardSkinSensitization.md](map/operations/HazardSkinSensitization.md) |
 | `client.hazardToxCast()` | 6 | [map/operations/HazardToxCast.md](map/operations/HazardToxCast.md) |
 | `client.platformApiKeys()` | 1 | [map/operations/PlatformApiKeys.md](map/operations/PlatformApiKeys.md) |
-| `client.platformUiConfig()` | 5 | [map/operations/PlatformUiConfig.md](map/operations/PlatformUiConfig.md) |
 
 ---
 
@@ -163,12 +162,12 @@ Each links to a sub-page with one block per operation: its HTTP verb and route, 
 
 | Group | Count | Directory (file = `<TypeName>.kt`) |
 | --- | --- | --- |
-| Classes (immutable, with a staged builder) | 290 | `src/main/kotlin/com/chemicalinsightsapi/models/` |
+| Classes (immutable, with a staged builder) | 283 | `src/main/kotlin/com/chemicalinsightsapi/models/` |
 | anyOf (a sealed class with one arm per member type) | 2 | `src/main/kotlin/com/chemicalinsightsapi/models/anyof/` |
 | Enums (open: a constant per value) | 31 | `src/main/kotlin/com/chemicalinsightsapi/models/enums/` |
 | oneOf (a sealed class with one arm per member type) | 28 | `src/main/kotlin/com/chemicalinsightsapi/models/oneof/` |
-| Typed error classes, each with the exception its operation throws | 194 | `src/main/kotlin/com/chemicalinsightsapi/errors/` |
-| Request classes (one per operation that takes input; never serialized) | 186 | `src/main/kotlin/com/chemicalinsightsapi/requests/` |
+| Typed error classes, each with the exception its operation throws | 189 | `src/main/kotlin/com/chemicalinsightsapi/errors/` |
+| Request classes (one per operation that takes input; never serialized) | 183 | `src/main/kotlin/com/chemicalinsightsapi/requests/` |
 
 Conventions: a class has no public constructor. `{Type}.builder()` asks for the required properties that have no default first, one setter after another in a fixed order, so leaving one out does not compile; the optional ones and `build()` follow, and `toBuilder()` returns a builder holding a copy. Hold a builder as `{Type}.FinalStage` after the required setters; the `Builder` class is private. Each property is read through a method of its own name, which returns `null` for an optional property the value lacks. A field's wire name is its `@SerialName` and often differs from the Java name — read it off the property, don't derive it. A oneOf or anyOf holds one of its member types: create it with a member's factory (`{Union}.of{Member}(…)`), and read it with that member's `Optional` accessor, its `is{Member}()` test, or `accept(visitor)`, whose `Visitor` has one method per member. Enums are **not** Java `enum`s — use the constants (`{Enum}.{CONSTANT}`); `value()` is the wire value, `known()` returns a Java `enum` to `switch` on whose `_UNKNOWN` member stands for a value the SDK does not declare, and `lookup(value)` returns the constant for a wire value as an `Optional`.
 
@@ -209,7 +208,7 @@ A required credential you never configured fails the call with `AuthException` b
 | Server | Base URL | Configuration class |
 | --- | --- | --- |
 | `default_` | `https://api.chemicalinsights.ul.org` | `DefaultServerConfiguration` (`src/main/kotlin/com/chemicalinsightsapi/servers/DefaultServerConfiguration.kt`) |
-| `secondary` | `http://localhost:9300` | `SecondaryServerConfiguration` (`src/main/kotlin/com/chemicalinsightsapi/servers/SecondaryServerConfiguration.kt`) |
+| `secondary` | `https://ulri-ci-api-stg-01.azurewebsites.net` | `SecondaryServerConfiguration` (`src/main/kotlin/com/chemicalinsightsapi/servers/SecondaryServerConfiguration.kt`) |
 | `tertiary` | `https://ulri-ci-api-dev-01.azurewebsites.net` | `TertiaryServerConfiguration` (`src/main/kotlin/com/chemicalinsightsapi/servers/TertiaryServerConfiguration.kt`) |
-| `quaternary` | `https://ulri-ci-api-stg-01.azurewebsites.net` | `QuaternaryServerConfiguration` (`src/main/kotlin/com/chemicalinsightsapi/servers/QuaternaryServerConfiguration.kt`) |
+| `quaternary` | `http://localhost:9300` | `QuaternaryServerConfiguration` (`src/main/kotlin/com/chemicalinsightsapi/servers/QuaternaryServerConfiguration.kt`) |
 

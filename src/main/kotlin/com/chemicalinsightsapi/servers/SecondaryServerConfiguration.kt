@@ -7,7 +7,7 @@ class SecondaryServerConfiguration private constructor(val baseUrl: String) {
     internal fun resolve(path: String): UrlTemplate = UrlTemplate(baseUrl, path)
 
     class Builder {
-        private var baseUrl = "http://localhost:9300"
+        private var baseUrl = "https://ulri-ci-api-stg-01.azurewebsites.net"
 
         fun baseUrl(baseUrl: String): Builder = apply { this.baseUrl = baseUrl }
 

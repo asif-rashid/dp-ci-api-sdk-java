@@ -36,7 +36,6 @@ import com.chemicalinsightsapi.api.async.AsyncHazardOpera
 import com.chemicalinsightsapi.api.async.AsyncHazardSkinSensitization
 import com.chemicalinsightsapi.api.async.AsyncHazardToxCast
 import com.chemicalinsightsapi.api.async.AsyncPlatformApiKeys
-import com.chemicalinsightsapi.api.async.AsyncPlatformUiConfig
 import com.chemicalinsightsapi.core.RawClient
 
 /**
@@ -268,13 +267,6 @@ internal constructor(
      */
     @get:JvmName("platformApiKeys")
     val platformApiKeys: AsyncPlatformApiKeys by lazy { AsyncPlatformApiKeys(rawClient, server) }
-
-    /**
-     * UI configuration used by the Navigator frontend: grid configuration, link specifications and
-     * help content.
-     */
-    @get:JvmName("platformUiConfig")
-    val platformUiConfig: AsyncPlatformUiConfig by lazy { AsyncPlatformUiConfig(rawClient, server) }
 
     fun sync(): ChemicalInsightsApiClient = client
 }

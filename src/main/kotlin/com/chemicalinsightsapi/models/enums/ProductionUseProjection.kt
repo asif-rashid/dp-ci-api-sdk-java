@@ -22,8 +22,6 @@ class ProductionUseProjection private constructor(value: String, private val kno
         DETAIL,
         CIPHER_EMISSION_SUMMARY,
         CIPHER_PROD_VOL,
-        CIPHER_EMISSION_SUMMARY2,
-        CIPHER_PROD_VOL2,
         _UNKNOWN,
     }
 
@@ -51,23 +49,12 @@ class ProductionUseProjection private constructor(value: String, private val kno
         val CIPHER_PROD_VOL: ProductionUseProjection =
             ProductionUseProjection("cipher-prod-vol", Known.CIPHER_PROD_VOL)
 
-        @JvmField
-        val CIPHER_EMISSION_SUMMARY2: ProductionUseProjection =
-            ProductionUseProjection("CIPHER_EMISSION_SUMMARY", Known.CIPHER_EMISSION_SUMMARY2)
-
-        @JvmField
-        val CIPHER_PROD_VOL2: ProductionUseProjection =
-            ProductionUseProjection("CIPHER_PROD_VOL", Known.CIPHER_PROD_VOL2)
-
         private val KNOWN: Map<String, ProductionUseProjection> =
-            listOf(
-                    DETAIL,
-                    CIPHER_EMISSION_SUMMARY,
-                    CIPHER_PROD_VOL,
-                    CIPHER_EMISSION_SUMMARY2,
-                    CIPHER_PROD_VOL2,
-                )
-                .associateByTo(LinkedHashMap()) { constant -> constant.value }
+            listOf(DETAIL, CIPHER_EMISSION_SUMMARY, CIPHER_PROD_VOL).associateByTo(
+                LinkedHashMap()
+            ) { constant ->
+                constant.value
+            }
 
         /** The constants in spec order; never contains an unknown value. */
         @JvmStatic
