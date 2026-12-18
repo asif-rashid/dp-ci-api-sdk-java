@@ -1,0 +1,51 @@
+package com.chemicalinsightsapi.requests
+
+import java.util.Objects
+
+class ExposureSearchInVitroTkByCichemIdRequest
+private constructor(
+    /** Internal chemical identifier used by Chemical Insights. */
+    @get:JvmName("cichemId") val cichemId: String
+) {
+
+    interface CichemIdStage {
+        fun cichemId(cichemId: String): FinalStage
+    }
+
+    interface FinalStage {
+        fun cichemId(cichemId: String): FinalStage
+
+        fun build(): ExposureSearchInVitroTkByCichemIdRequest
+    }
+
+    private class Builder : CichemIdStage, FinalStage {
+        private var cichemId: String? = null
+
+        constructor()
+
+        constructor(from: ExposureSearchInVitroTkByCichemIdRequest) {
+            cichemId = from.cichemId
+        }
+
+        override fun cichemId(cichemId: String): Builder = apply { this.cichemId = cichemId }
+
+        override fun build(): ExposureSearchInVitroTkByCichemIdRequest =
+            ExposureSearchInVitroTkByCichemIdRequest(
+                cichemId = checkNotNull(cichemId) { "cichemId is required" }
+            )
+    }
+
+    fun toBuilder(): FinalStage = Builder(this)
+
+    override fun equals(other: Any?): Boolean =
+        this === other ||
+            (other is ExposureSearchInVitroTkByCichemIdRequest && cichemId == other.cichemId)
+
+    override fun hashCode(): Int = Objects.hash(cichemId)
+
+    override fun toString(): String = "ExposureSearchInVitroTkByCichemIdRequest{cichemId=$cichemId}"
+
+    companion object {
+        @JvmStatic fun builder(): CichemIdStage = Builder()
+    }
+}
